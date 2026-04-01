@@ -1,0 +1,32 @@
+export const BACKENDURL = "http://localhost:8080/dbcrud/";
+
+export function callApi(reqMethod, url, data, responseHandler)
+{
+    let options;
+
+    if(reqMethod === "GET" || reqMethod === "DELETE")
+        options = {
+            method: reqMethod,
+            headers: {'Content-Type': 'application/json'}
+        };
+    else
+        options = {
+            method: reqMethod,
+            headers: {'Content-Type': 'application/json'},
+            body: data
+        };
+
+    fetch(url, options)
+        .then((response)=>{
+            if(!response.ok)
+                return response.text().then(err => { 
+                    throw new Error(err || response.status + " " + response.statusText); 
+                });
+            return response.text();
+        })
+        .then((data)=>responseHandler(data))
+        .catch((err)=>{
+            console.error(err);
+            alert(err.message);
+        });
+}
